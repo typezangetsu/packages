@@ -1,0 +1,30 @@
+# Installs both apps from the live address the way the README says, and starts Hitsu's service.
+name: Check
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '23 6 * * 1' }]
+permissions: { contents: read }
+jobs:
+  apt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo curl -fsSLo /usr/share/keyrings/zangetsu.gpg https://pkgs.zangetsu.dev/zangetsu.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/zangetsu.gpg] https://pkgs.zangetsu.dev/apt stable main" | sudo tee /etc/apt/sources.list.d/zangetsu.list
+          sudo apt-get update
+          sudo apt-get install -y hakobune hitsu
+          sudo systemctl enable --now hitsu
+          sleep 2; systemctl --no-pager status hitsu
+          curl -fsS http://127.0.0.1:8550/api/v1/info
+  pacman:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: |
+          curl -fsSLo /tmp/zangetsu.gpg https://pkgs.zangetsu.dev/zangetsu.gpg
+          pacman-key --init; pacman-key --populate archlinux
+          pacman-key --add /tmp/zangetsu.gpg
+          pacman-key --lsign-key F00AB9969F66173E4ECDE153004942804D43B459
+          printf '\n[zangetsu]\nSigLevel = Required\nServer = https://pkgs.zangetsu.dev/arch/$arch\n' >> /etc/pacman.conf
+          pacman -Syu --noconfirm hakobune hitsu
+          pacman -Qi hakobune hitsu | grep -E '^(Name|Version|Validated)'
