@@ -31,6 +31,8 @@ jobs:
           Stop-Process $p; Start-Sleep 2
           winget uninstall --manifest winget --silent --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "uninstall: $LASTEXITCODE" }
+          # the uninstaller goes on in the background after it has answered
+          foreach ($i in 0..30) { if (-not (Test-Path $exe)) { "gone after $i s"; break }; Start-Sleep 1 }
           if (Test-Path $exe) { throw 'the program is still there' }
   aur:
     runs-on: ubuntu-latest
