@@ -7,6 +7,7 @@ permissions: { contents: read }
 jobs:
   winget:
     runs-on: windows-2025
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
       - shell: pwsh
@@ -16,6 +17,9 @@ jobs:
           winget validate --manifest winget
           # -1978335192: valid, with warnings (this winget is older than the manifest format and doesn't know its schema address)
           if ($LASTEXITCODE -notin 0, -1978335192) { throw "validate: $LASTEXITCODE" }
+          # from a local file winget leaves SmartScreen's question about unsigned programs on, and nobody is here to answer it;
+          # installers from the winget catalogue are marked as trusted
+          $env:SEE_MASK_NOZONECHECKS = '1'
           winget install --manifest winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "install: $LASTEXITCODE" }
           Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Hako*' | Format-List PSChildName, DisplayName, DisplayVersion, Publisher, InstallLocation

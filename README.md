@@ -38,3 +38,6 @@ The first one to open it makes the first account and becomes the admin, so do th
 The packages are the ones on the releases of [Hakobune](https://github.com/typezangetsu/hakobune/releases) and [Hitsu](https://github.com/typezangetsu/hitsu/releases), for 64-bit Intel and AMD
 computers, signed with the key `F00A B996 9F66 173E 4ECD E153 0049 4280 4D43 B459`. `build.sh` makes both repositories from
 those files; the `gh-pages` branch holds the result.
+
+`listings.py` writes the AUR packages (`aur/`) and the winget entry (`winget/`) for a release; the "Check listings" workflow
+installs them before they are sent.
