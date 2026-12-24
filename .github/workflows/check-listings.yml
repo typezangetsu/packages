@@ -29,8 +29,8 @@ jobs:
           $p = Start-Process $exe -PassThru; Start-Sleep 10
           if ($p.HasExited) { throw 'the program closed by itself' }
           Stop-Process $p; Start-Sleep 2
-          winget uninstall --manifest winget --silent --disable-interactivity
-          if ($LASTEXITCODE -ne 0) { throw "uninstall: $LASTEXITCODE" }
+          # `winget uninstall` opens the normal uninstall window for this kind of installer, so its silent mode is checked directly
+          Start-Process (Join-Path $env:LOCALAPPDATA 'Hakobune\uninstall.exe') '/S'
           # the uninstaller goes on in the background after it has answered
           foreach ($i in 0..30) { if (-not (Test-Path $exe)) { "gone after $i s"; break }; Start-Sleep 1 }
           if (Test-Path $exe) { throw 'the program is still there' }
