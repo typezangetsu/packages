@@ -1,0 +1,46 @@
+# Builds and installs the AUR packages and the winget entry from the files in this repository, before they are sent.
+name: Check listings
+on:
+  workflow_dispatch:
+  push: { paths: ['aur/**', 'winget/**', '.github/workflows/check-listings.yml'] }
+permissions: { contents: read }
+jobs:
+  winget:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v5
+      - shell: pwsh
+        run: |
+          winget --version
+          winget settings --enable LocalManifestFiles
+          winget validate --manifest winget
+          if ($LASTEXITCODE -ne 0) { throw "validate: $LASTEXITCODE" }
+          winget install --manifest winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "install: $LASTEXITCODE" }
+          Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Hako*' | Format-List PSChildName, DisplayName, DisplayVersion, Publisher, InstallLocation
+          winget list --name Hakobune --accept-source-agreements
+          $exe = Join-Path $env:LOCALAPPDATA 'Hakobune\hakobune.exe'
+          if (-not (Test-Path $exe)) { throw 'the program is missing' }
+          $p = Start-Process $exe -PassThru; Start-Sleep 10
+          if ($p.HasExited) { throw 'the program closed by itself' }
+          Stop-Process $p; Start-Sleep 2
+          winget uninstall --manifest winget --silent --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "uninstall: $LASTEXITCODE" }
+          if (Test-Path $exe) { throw 'the program is still there' }
+  aur:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          pacman -Syu --noconfirm base-devel namcap
+          useradd -m b; echo 'b ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/b
+          for p in hakobune-bin hitsu-bin; do
+            cp -r aur/$p /home/b/$p; chown -R b /home/b/$p; cd /home/b/$p
+            su b -c 'makepkg --printsrcinfo' | diff - .SRCINFO
+            su b -c 'makepkg -si --noconfirm'
+            namcap PKGBUILD *.pkg.tar.zst
+            cd - > /dev/null
+          done
+          pacman -Q hakobune-bin hitsu-bin; ldd /usr/bin/hakobune /usr/bin/hitsu | grep 'not found' && exit 1
+          stat -c '%a %n' /etc/hitsu.conf; hitsu --version

@@ -1,0 +1,21 @@
+# Maintainer: zangetsu <60714832+typezangetsu@users.noreply.github.com>
+pkgname=hitsu-bin
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="Self-hosted server for Hakobune, the catalogue for games, consoles, films, music and books"
+arch=(x86_64)
+url="https://hitsu.net"
+license=(GPL-3.0-only)
+depends=(glibc libgcc)
+provides=(hitsu)
+conflicts=(hitsu)
+backup=(etc/hitsu.conf)
+install=hitsu.install
+options=(!strip !debug)
+source=("https://github.com/typezangetsu/hitsu/releases/download/v$pkgver/hitsu-$pkgver-linux.deb")
+noextract=("hitsu-$pkgver-linux.deb")
+sha256sums=('389e392ecd1a72ce75d35eb2e092946d3773880b3aa984da57aabba430b58698')
+
+package() {
+  bsdtar -xOf "hitsu-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
+}

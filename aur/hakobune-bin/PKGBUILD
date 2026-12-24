@@ -1,0 +1,20 @@
+# Maintainer: zangetsu <60714832+typezangetsu@users.noreply.github.com>
+pkgname=hakobune-bin
+pkgver=0.18.0
+pkgrel=1
+pkgdesc="Catalogue for games, consoles, films, music, books and graphic novels"
+arch=(x86_64)
+url="https://hakobune.app"
+license=(GPL-3.0-only)
+depends=(cairo gdk-pixbuf2 glib2 glibc gtk3 hicolor-icon-theme libgcc libsoup3 webkit2gtk-4.1)
+provides=(hakobune)
+conflicts=(hakobune)
+options=(!strip !debug)
+source=("https://github.com/typezangetsu/hakobune/releases/download/v$pkgver/hakobune-$pkgver-linux.deb")
+noextract=("hakobune-$pkgver-linux.deb")
+sha256sums=('ba66e4954704df924fa8ac7d7e363c71506857b3d05b3afc2a6837498ef8019c')
+
+package() {
+  bsdtar -xOf "hakobune-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
+  ln -s hakobune "$pkgdir/usr/bin/hako" # the short name
+}
