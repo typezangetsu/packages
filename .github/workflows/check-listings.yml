@@ -14,7 +14,8 @@ jobs:
           winget --version
           winget settings --enable LocalManifestFiles
           winget validate --manifest winget
-          if ($LASTEXITCODE -ne 0) { throw "validate: $LASTEXITCODE" }
+          # -1978335192: valid, with warnings (this winget is older than the manifest format and doesn't know its schema address)
+          if ($LASTEXITCODE -notin 0, -1978335192) { throw "validate: $LASTEXITCODE" }
           winget install --manifest winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "install: $LASTEXITCODE" }
           Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Hako*' | Format-List PSChildName, DisplayName, DisplayVersion, Publisher, InstallLocation
