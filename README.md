@@ -31,7 +31,7 @@ sudo systemctl enable --now hitsu
 ```
 
 Then open `http://<this computer's address>:8550`. The settings are in `/etc/hitsu.conf`, the library in `/var/lib/hitsu`.
-Hitsu has no sign-in yet: keep it on your home network.
+The first one to open it makes the first account and becomes the admin, so do that right away.
 
 ## Good to know
 
