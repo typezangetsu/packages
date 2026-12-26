@@ -1,0 +1,37 @@
+Package: hakobune
+Architecture: amd64
+Version: 0.19.0
+Priority: optional
+Maintainer: zangetsu
+Installed-Size: 7629
+Depends: libwebkit2gtk-4.1-0, libgtk-3-0
+Filename: pool/hakobune-0.19.0-linux.deb
+Size: 3785558
+MD5sum: bd59ab1543d0084a208d67860ab8fae7
+SHA1: 62f0361319caefa7d822c6c71e88a7bcada5b80e
+SHA256: 03ab607e9b656ab1d6b179674bcb9f80e4c5923ac8e5eabfe34d1caa16301b30
+SHA512: 4bc35d7f836008ae13134445f1222e5105cb0222f64d5895b02d6d796059fb2bacfef2a159968a8db49e1b3635a35bdca168070414be8027725463dadf7a0917
+Description: Catalogue your physical games, consoles, movies, music, books and graphic novels
+ (none)
+
+Package: hakobune-server
+Architecture: amd64
+Version: 0.19.0
+Priority: optional
+Section: web
+Maintainer: zangetsu
+Installed-Size: 4772
+Depends: libc6 (>= 2.34), libgcc-s1, passwd
+Conflicts: hitsu
+Replaces: hitsu
+Filename: pool/hakobune-server-0.19.0-linux.deb
+Size: 2092364
+MD5sum: 7646dff258dba5e3ddf7b1cb2d0469c9
+SHA1: a59e70f0e895bb71a39fddd19594935bf2a5700f
+SHA256: 6efd9753830f24669e2f2b43ca6dda350b8e4e0f8ee69081ed40dc5f122c153e
+SHA512: d868daca53a967a1bf29c651f68506a1b973fc8aebba16986fabd953d2b041a48a393c9f0a0c881f8c1eb567770a550d016b2fb903dc8b1b0819dc8fffeca96d
+Homepage: https://github.com/typezangetsu/hakobune
+Description: Self-hosted server of Hakobune
+ Keeps a Hakobune library in one place and serves it to every
+ browser and Hakobune app on the network.
+

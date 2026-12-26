@@ -1,0 +1,19 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Sat, 26 Dec 2026 13:46:37 +0000
+Label: zangetsu
+Origin: zangetsu
+Suite: stable
+MD5Sum:
+ f4dc69e3dc4fadecb02d183f605b4113             1384 main/binary-amd64/Packages
+ 55c688048936052aa7883102eeb0d12e              812 main/binary-amd64/Packages.gz
+SHA1:
+ 8e82cc678d148c501a7d53a6ba8a7058ace119e1             1384 main/binary-amd64/Packages
+ d7795a7ea935a1da865eb6c9932f69798265ce4e              812 main/binary-amd64/Packages.gz
+SHA256:
+ fc7a484bff7a72d937ef8f75157fb341656e316f82b102ed87f5e9d0988b2dff             1384 main/binary-amd64/Packages
+ 819fbc3c9073152e8c65f2785567374b20132a9348a5a4513b768fcaa958614e              812 main/binary-amd64/Packages.gz
+SHA512:
+ a316cd1387f82c30ef51c543d6a02dbf349cfa5a55018c5d760c316a2677ca39505ddf153dc7220e726386536d19f861b5f35e9edddc0800fd843bb385d059a8             1384 main/binary-amd64/Packages
+ 8898f9b326cc5e97dce8e6036683b555d9170c561a593ebc64ee8bb11e1cdce286dd4464a5d8d66a91d9d54fa2bfa54f711c2edd2d801698a12e08d647e4920e              812 main/binary-amd64/Packages.gz
