@@ -42,12 +42,12 @@ jobs:
       - run: |
           pacman -Syu --noconfirm base-devel namcap
           useradd -m b; echo 'b ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/b
-          for p in hakobune-bin hitsu-bin; do
+          for p in hakobune-bin hakobune-server-bin; do
             cp -r aur/$p /home/b/$p; chown -R b /home/b/$p; cd /home/b/$p
             su b -c 'makepkg --printsrcinfo' | diff - .SRCINFO
             su b -c 'makepkg -si --noconfirm'
             namcap PKGBUILD *.pkg.tar.zst
             cd - > /dev/null
           done
-          pacman -Q hakobune-bin hitsu-bin; ldd /usr/bin/hakobune /usr/bin/hitsu | grep 'not found' && exit 1
-          stat -c '%a %n' /etc/hitsu.conf; hitsu --version
+          pacman -Q hakobune-bin hakobune-server-bin; ldd /usr/bin/hakobune /usr/bin/hakobune-server | grep 'not found' && exit 1
+          stat -c '%a %n' /etc/hakobune-server.conf; hakobune-server --version

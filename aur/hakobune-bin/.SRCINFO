@@ -1,6 +1,6 @@
 pkgbase = hakobune-bin
 	pkgdesc = Catalogue for games, consoles, films, music, books and graphic novels
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://hakobune.app
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = hakobune-bin
 	depends = webkit2gtk-4.1
 	provides = hakobune
 	conflicts = hakobune
-	noextract = hakobune-0.18.0-linux.deb
+	noextract = hakobune-0.19.0-linux.deb
 	options = !strip
 	options = !debug
-	source = https://github.com/typezangetsu/hakobune/releases/download/v0.18.0/hakobune-0.18.0-linux.deb
-	sha256sums = ba66e4954704df924fa8ac7d7e363c71506857b3d05b3afc2a6837498ef8019c
+	source = https://github.com/typezangetsu/hakobune/releases/download/v0.19.0/hakobune-0.19.0-linux.deb
+	sha256sums = 03ab607e9b656ab1d6b179674bcb9f80e4c5923ac8e5eabfe34d1caa16301b30
 
 pkgname = hakobune-bin

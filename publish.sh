@@ -5,7 +5,7 @@ cd "$(dirname "$0")"; [ -s site/apt/dists/stable/InRelease ] && [ -s site/arch/x
 echo pkgs.zangetsu.dev > site/CNAME; cat > site/index.html <<'X'
 <!doctype html><meta charset="utf-8"><title>Packages</title>
 <meta http-equiv="refresh" content="0; url=https://github.com/typezangetsu/packages#readme">
-<a href="https://github.com/typezangetsu/packages#readme">How to install Hakobune and Hitsu with apt or pacman</a>
+<a href="https://github.com/typezangetsu/packages#readme">How to install Hakobune with apt or pacman</a>
 X
 export GIT_INDEX_FILE=$(mktemp -u); trap 'rm -f "$GIT_INDEX_FILE"' EXIT
 git --work-tree=site add -A -f .

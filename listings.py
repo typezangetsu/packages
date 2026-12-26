@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""listings.py <Hakobune version> <Hitsu version>
-Writes the AUR packages (aur/) and the winget entry (winget/) for two published releases, with the checksums GitHub gives
+"""listings.py <Hakobune version>
+Writes the AUR packages (aur/) and the winget entry (winget/) for a published release, with the checksums GitHub gives
 for their files. The .SRCINFO files are made by makepkg: see check-listings.yml, or `makepkg --printsrcinfo > .SRCINFO`."""
 import json, pathlib, sys, urllib.request
 
 here = pathlib.Path(__file__).parent
-hakobune, hitsu = sys.argv[1:]
+hakobune, = sys.argv[1:]
 MAINTAINER = "# Maintainer: zangetsu <60714832+typezangetsu@users.noreply.github.com>"
 
 
@@ -16,7 +16,6 @@ def release(repo, version):
 
 
 day, files = release("hakobune", hakobune)
-_, server = release("hitsu", hitsu)
 
 (here / "aur/hakobune-bin/PKGBUILD").write_text(f'''{MAINTAINER}
 pkgname=hakobune-bin
@@ -39,26 +38,26 @@ package() {{
   ln -s hakobune "$pkgdir/usr/bin/hako" # the short name
 }}
 ''')
-(here / "aur/hitsu-bin/PKGBUILD").write_text(f'''{MAINTAINER}
-pkgname=hitsu-bin
-pkgver={hitsu}
+(here / "aur/hakobune-server-bin/PKGBUILD").write_text(f'''{MAINTAINER}
+pkgname=hakobune-server-bin
+pkgver={hakobune}
 pkgrel=1
-pkgdesc="Self-hosted server for Hakobune, the catalogue for games, consoles, films, music and books"
+pkgdesc="Self-hosted server of Hakobune, the catalogue for games, consoles, films, music and books"
 arch=(x86_64)
-url="https://hitsu.net"
+url="https://hakobune.app/#server"
 license=(GPL-3.0-only)
 depends=(glibc libgcc)
-provides=(hitsu)
-conflicts=(hitsu)
-backup=(etc/hitsu.conf)
-install=hitsu.install
+provides=(hakobune-server)
+conflicts=(hakobune-server)
+backup=(etc/hakobune-server.conf)
+install=hakobune-server.install
 options=(!strip !debug)
-source=("https://github.com/typezangetsu/hitsu/releases/download/v$pkgver/hitsu-$pkgver-linux.deb")
-noextract=("hitsu-$pkgver-linux.deb")
-sha256sums=('{server[f"hitsu-{hitsu}-linux.deb"]}')
+source=("https://github.com/typezangetsu/hakobune/releases/download/v$pkgver/hakobune-server-$pkgver-linux.deb")
+noextract=("hakobune-server-$pkgver-linux.deb")
+sha256sums=('{files[f"hakobune-server-{hakobune}-linux.deb"]}')
 
 package() {{
-  bsdtar -xOf "hitsu-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
+  bsdtar -xOf "hakobune-server-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
 }}
 ''')
 
@@ -107,4 +106,4 @@ Tags:
 - music
 ReleaseNotesUrl: https://github.com/typezangetsu/hakobune/releases/tag/v{hakobune}
 ''')
-print("written: Hakobune", hakobune, "/ Hitsu", hitsu)
+print("written: Hakobune", hakobune)

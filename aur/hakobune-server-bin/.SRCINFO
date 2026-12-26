@@ -1,0 +1,20 @@
+pkgbase = hakobune-server-bin
+	pkgdesc = Self-hosted server of Hakobune, the catalogue for games, consoles, films, music and books
+	pkgver = 0.19.0
+	pkgrel = 1
+	url = https://hakobune.app/#server
+	install = hakobune-server.install
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = libgcc
+	provides = hakobune-server
+	conflicts = hakobune-server
+	noextract = hakobune-server-0.19.0-linux.deb
+	options = !strip
+	options = !debug
+	backup = etc/hakobune-server.conf
+	source = https://github.com/typezangetsu/hakobune/releases/download/v0.19.0/hakobune-server-0.19.0-linux.deb
+	sha256sums = 6efd9753830f24669e2f2b43ca6dda350b8e4e0f8ee69081ed40dc5f122c153e
+
+pkgname = hakobune-server-bin

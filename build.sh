@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# build.sh <the .deb and .pkg.tar.zst files of the newest Hakobune and the newest Hitsu>
+# build.sh <the .deb and .pkg.tar.zst files of the newest hakobune and hakobune-server>
 # Makes the signed apt and pacman repositories in site/ from them: what isn't named is no longer offered. Needs docker (DOCKER_ON=<ssh host> uses
 # another computer's, which only ever sees the packages, never the key). GNUPGHOME: the folder with the signing key.
 set -euo pipefail
 cd "$(dirname "$0")"
-for p in hakobune hitsu; do for e in linux.deb x86_64.pkg.tar.zst; do
+for p in hakobune hakobune-server; do for e in linux.deb x86_64.pkg.tar.zst; do
   [ "$(printf '%s\n' "$@" | grep -c "/$p-[0-9.]*[0-9]-\(1-\)\?$e$")" = 1 ] || { echo "name exactly one $p …$e"; exit 1; }; done; done
 export GNUPGHOME=${GNUPGHOME:-$HOME/.config/zangetsu-packages-gpg}
 run() { if [ -n "${DOCKER_ON:-}" ]; then ssh "$DOCKER_ON" "$(printf '%q ' docker run --rm -i "$@")"; else docker run --rm -i "$@"; fi; }
