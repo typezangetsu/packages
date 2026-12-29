@@ -1,6 +1,6 @@
 pkgbase = hakobune-server-bin
 	pkgdesc = Self-hosted server of Hakobune, the catalogue for games, consoles, films, music and books
-	pkgver = 0.20.0
+	pkgver = 0.20.1
 	pkgrel = 1
 	url = https://hakobune.app/#server
 	install = hakobune-server.install
@@ -10,11 +10,11 @@ pkgbase = hakobune-server-bin
 	depends = libgcc
 	provides = hakobune-server
 	conflicts = hakobune-server
-	noextract = hakobune-server-0.20.0-linux.deb
+	noextract = hakobune-server-0.20.1-linux.deb
 	options = !strip
 	options = !debug
 	backup = etc/hakobune-server.conf
-	source = https://github.com/typezangetsu/hakobune/releases/download/v0.20.0/hakobune-server-0.20.0-linux.deb
-	sha256sums = 344ed9b242e9c65ad3309fbf709aab2eb0642e9df1eccb3dc85690c5ac1f96fe
+	source = https://github.com/typezangetsu/hakobune/releases/download/v0.20.1/hakobune-server-0.20.1-linux.deb
+	sha256sums = 1436c48864164427003ac433ed39ee8a3f3b4d6dc0aba862f10dfb7bdac2e4a7
 
 pkgname = hakobune-server-bin
