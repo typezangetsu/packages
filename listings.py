@@ -21,7 +21,7 @@ day, files = release("hakobune", hakobune)
 pkgname=hakobune-bin
 pkgver={hakobune}
 pkgrel=1
-pkgdesc="Catalogue for games, consoles, films, music, books and graphic novels"
+pkgdesc="An ark for the things you own: games, consoles, films, music, books and graphic novels"
 arch=(x86_64)
 url="https://hakobune.app"
 license=(GPL-3.0-only)
@@ -92,7 +92,7 @@ PackageName: Hakobune
 PackageUrl: https://hakobune.app
 License: GPL-3.0-only
 LicenseUrl: https://github.com/typezangetsu/hakobune/blob/main/LICENSE
-ShortDescription: Catalogue for games, consoles, films, music, books and graphic novels
+ShortDescription: "An ark for the things you own: games, consoles, films, music, books and graphic novels"
 Description: |-
   Hakobune keeps track of a collection: games, consoles, films and TV, music, books and graphic novels, with covers,
   status, ratings, prices, loans and statistics. The library is a folder on the computer and needs no account.
