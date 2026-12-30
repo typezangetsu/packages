@@ -1,6 +1,6 @@
 # Maintainer: zangetsu <60714832+typezangetsu@users.noreply.github.com>
 pkgname=hakobune-bin
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="An ark for the things you own: games, consoles, films, music, books and graphic novels"
 arch=(x86_64)
@@ -12,7 +12,7 @@ conflicts=(hakobune)
 options=(!strip !debug)
 source=("https://github.com/typezangetsu/hakobune/releases/download/v$pkgver/hakobune-$pkgver-linux.deb")
 noextract=("hakobune-$pkgver-linux.deb")
-sha256sums=('e36ed22a848c92839e752f5164eb05fac3c2d20945270837093455c9432c5bd1')
+sha256sums=('0b72971c4bdf6a9d5b1d5a95c25d2ae487d4a3defcbc78c4e09274558924fcd5')
 
 package() {
   bsdtar -xOf "hakobune-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
