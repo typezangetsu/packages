@@ -1,15 +1,15 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 
 PackageIdentifier: zangetsu.Hakobune
-PackageVersion: 0.22.0
+PackageVersion: 0.22.1
 InstallerType: nullsoft
 Scope: user
 UpgradeBehavior: install
 ProductCode: Hakobune
-ReleaseDate: 2026-12-30
+ReleaseDate: 2026-12-31
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/typezangetsu/hakobune/releases/download/v0.22.0/hakobune-0.22.0-windows-setup.exe
-  InstallerSha256: BBBCF228F8875497F5D7A4EA8CE8A357F7C6FD1A1C19E70612EC63F7A527E6EC
+  InstallerUrl: https://github.com/typezangetsu/hakobune/releases/download/v0.22.1/hakobune-0.22.1-windows-setup.exe
+  InstallerSha256: DF8671C6F5BF2712AA48F307A62D3EBD8D4DE5C8957712A7389C817E0B909B07
 ManifestType: installer
 ManifestVersion: 1.28.0
