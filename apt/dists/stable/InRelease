@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Fri, 01 Jan 2027 18:19:48 +0000
+Label: zangetsu
+Origin: zangetsu
+Suite: stable
+MD5Sum:
+ 10832663f8e1cde9d55a94720233626f             1390 main/binary-amd64/Packages
+ 0dcb34a6188f33288d63397c7b8f63a4              815 main/binary-amd64/Packages.gz
+SHA1:
+ 2acc8a94c9d043f22b4da235c93ecc91c2cea18c             1390 main/binary-amd64/Packages
+ 24bb09817170ef694e0527d71ba4c6e5589506f8              815 main/binary-amd64/Packages.gz
+SHA256:
+ fb5d47cd2b7e4a6fb434d99a8df2ad98874459eaed390b79663c9e965a4d00de             1390 main/binary-amd64/Packages
+ ef3ed922dfb2aec5f342a28f1087d14e2176c95339f868ecfca3a682aacc96be              815 main/binary-amd64/Packages.gz
+SHA512:
+ 558597fa1ba9e1f424f128d7392b68e06f79cb2cd966aed66afe209daf9e7cf1effafbdfa69cc0839240c7c0d9810e62b2221a5296a13ce605d06a11c2bb4288             1390 main/binary-amd64/Packages
+ 6cd8bdb1a25abbf7c95298ff292aec64330ad203821255d80866aaeacf7cb77bc594dfad87429ee9f87240abf340016ae7c84772e49a6009b0cac3cd0698ac67              815 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQTwCrmWn2YXPk7N4VMASUKATUO0WQUCazfuRAAKCRAASUKATUO0
+WR9fAPwJX+dShXAaFWBKL1aQpNLJZ2wSk8kFeWhW08LpA3fcfgEA3r2B40N/Mzyy
+8XtXBajCAbwZvBeyX5YD4y33qNMvrQE=
+=ifCM
+-----END PGP SIGNATURE-----
