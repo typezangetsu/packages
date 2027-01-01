@@ -1,18 +1,18 @@
 # Maintainer: zangetsu <60714832+typezangetsu@users.noreply.github.com>
 pkgname=hakobune-bin
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="An ark for the things you own: games, consoles, films, music, books and graphic novels"
 arch=(x86_64)
 url="https://hakobune.app"
-license=(GPL-3.0-only)
+license=(AGPL-3.0-or-later)
 depends=(cairo dbus gdk-pixbuf2 glib2 glibc gtk3 hicolor-icon-theme libgcc libsoup3 webkit2gtk-4.1)
 provides=(hakobune)
 conflicts=(hakobune)
 options=(!strip !debug)
 source=("https://github.com/typezangetsu/hakobune/releases/download/v$pkgver/hakobune-$pkgver-linux.deb")
 noextract=("hakobune-$pkgver-linux.deb")
-sha256sums=('f2f12a36598593d876227c756a14d22aaa6673605723467eb7ae303a0ae8092d')
+sha256sums=('a2d38aa8e7228bb97cc740202cdf8db11cd51029e6e8a8f1724f368abaa15547')
 
 package() {
   bsdtar -xOf "hakobune-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"

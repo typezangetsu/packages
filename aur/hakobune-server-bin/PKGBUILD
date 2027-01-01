@@ -1,11 +1,11 @@
 # Maintainer: zangetsu <60714832+typezangetsu@users.noreply.github.com>
 pkgname=hakobune-server-bin
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Self-hosted server of Hakobune, the catalogue for games, consoles, films, music and books"
 arch=(x86_64)
 url="https://hakobune.app/#server"
-license=(GPL-3.0-only)
+license=(AGPL-3.0-or-later)
 depends=(glibc libgcc)
 provides=(hakobune-server)
 conflicts=(hakobune-server)
@@ -14,7 +14,7 @@ install=hakobune-server.install
 options=(!strip !debug)
 source=("https://github.com/typezangetsu/hakobune/releases/download/v$pkgver/hakobune-server-$pkgver-linux.deb")
 noextract=("hakobune-server-$pkgver-linux.deb")
-sha256sums=('6d6e9b3b16809f4a10f74904faaa8044c2f2f4ab6ef95421648787c4aea99d9f')
+sha256sums=('599e150c80c808ad81272c0b4478a264a684f6ce17605926b05bc60cc71c4aa6')
 
 package() {
   bsdtar -xOf "hakobune-server-$pkgver-linux.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"

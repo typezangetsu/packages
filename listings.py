@@ -24,7 +24,7 @@ pkgrel=1
 pkgdesc="An ark for the things you own: games, consoles, films, music, books and graphic novels"
 arch=(x86_64)
 url="https://hakobune.app"
-license=(GPL-3.0-only)
+license=(AGPL-3.0-or-later)
 depends=(cairo dbus gdk-pixbuf2 glib2 glibc gtk3 hicolor-icon-theme libgcc libsoup3 webkit2gtk-4.1)
 provides=(hakobune)
 conflicts=(hakobune)
@@ -45,7 +45,7 @@ pkgrel=1
 pkgdesc="Self-hosted server of Hakobune, the catalogue for games, consoles, films, music and books"
 arch=(x86_64)
 url="https://hakobune.app/#server"
-license=(GPL-3.0-only)
+license=(AGPL-3.0-or-later)
 depends=(glibc libgcc)
 provides=(hakobune-server)
 conflicts=(hakobune-server)
@@ -90,8 +90,9 @@ PublisherUrl: https://zangetsu.dev
 PublisherSupportUrl: https://github.com/typezangetsu/hakobune/issues
 PackageName: Hakobune
 PackageUrl: https://hakobune.app
-License: GPL-3.0-only
+License: AGPL-3.0-or-later
 LicenseUrl: https://github.com/typezangetsu/hakobune/blob/main/LICENSE
+PrivacyUrl: https://hakobune.app/privacy
 ShortDescription: "An ark for the things you own: games, consoles, films, music, books and graphic novels"
 Description: |-
   Hakobune keeps track of a collection: games, consoles, films and TV, music, books and graphic novels, with covers,
